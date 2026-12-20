@@ -1,0 +1,11 @@
+A pasta contém scripts que podem ser executados para auxiliar na configuração do debian12 openbox mini
+
+................................................................
+obmenu.sh
+................................................................
+gera, a partir dos programas instalados, uma sugestão de menu de 
+contexto. Há três comandos de execução:
+./obmenu.sh listar     # 1º momento: cria apps.tsv (editável)
+./obmenu.sh gerar      # 2º momento: cria menu.xml a partir do apps.tsv
+./obmenu.sh instalar   # copia menu.xml para ~/.config/openbox (com backup)
+................................................................
