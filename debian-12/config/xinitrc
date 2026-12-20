@@ -1,0 +1,12 @@
+#!/bin/sh
+# gerenciado-por-instalacao-openbox
+# ~/.xinitrc — também usado pelo slim, através do link ~/.xsession.
+
+# Merge de X resources
+[ -f "$HOME/.Xresources" ] && xrdb -merge "$HOME/.Xresources"
+
+# Compositor opcional (descomente se instalar picom/xcompmgr)
+# picom --daemon &
+
+# Sessão Openbox
+exec openbox-session
