@@ -1,0 +1,12 @@
+#!/bin/sh
+# Diálogo de saída usado pelo botão da barra tint2
+[ "$(locale charmap 2>/dev/null)" = "UTF-8" ] || export LC_ALL=C.UTF-8
+yad --title="Sair" --center --on-top --fixed --borders=12 \
+    --text="O que deseja fazer?" \
+    --button="Cancelar:1" --button="Encerrar sessão:2" \
+    --button="Reiniciar:3" --button="Desligar:4"
+case $? in
+    2) openbox --exit ;;
+    3) systemctl reboot   || sudo -n /usr/bin/systemctl reboot ;;
+    4) systemctl poweroff || sudo -n /usr/bin/systemctl poweroff ;;
+esac

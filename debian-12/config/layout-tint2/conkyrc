@@ -1,0 +1,60 @@
+-- vim: ts=4 sw=4 noet ai cindent syntax=lua
+-- conkyrc — Debian 12 (conky-std), ajustado para a barra tint2 no topo.
+-- A hora fica na barra; aqui ficam a data, o calendário e o sistema.
+
+conky.config = {
+    alignment = 'top_right',
+    gap_x = 20,
+    gap_y = 50,            -- barra tint2 (30 px) + margem e folga
+    minimum_width = 270,
+    maximum_width = 270,
+
+    use_xft = true,
+    font = 'DejaVu Sans Mono:size=9',
+    default_color = '#dfdfdf',
+    color1 = '#9a9a9a',    -- rótulos
+    color2 = '#e8487f',    -- destaque (mesmo tom da barra)
+    draw_shades = false,
+    override_utf8_locale = true,
+    draw_borders = false,
+    border_inner_margin = 10,
+    draw_graph_borders = false,
+
+    own_window = true,
+    own_window_class = 'Conky',
+    own_window_type = 'desktop',
+    own_window_transparent = false,
+    own_window_colour = '#222222',    -- mesma cor da barra
+    own_window_argb_visual = false,   -- sem compositor
+    double_buffer = true,
+    background = true,
+
+    update_interval = 2.0,
+    cpu_avg_samples = 2,
+    net_avg_samples = 2,
+    no_buffers = true,
+    out_to_console = false,
+};
+
+conky.text = [[
+${alignc}${color}${font DejaVu Sans:bold:size=12}${time %A}${font}
+${alignc}${time %-d de %B de %Y}
+${color2}${hr 1}${color}
+${execpi 300 ncal -b -h | sed '/^ *$/d; 3,$ s/\b'`date +%-d`'\b/${color2}&${color}/; s/^/${alignc}/'}
+${color2}SISTEMA ${hr 1}${color}
+${color1}Host${color}${alignr}${nodename}
+${color1}Kernel${color}${alignr}${kernel}
+${color1}Ligado há${color}${alignr}${uptime_short}
+${color1}CPU${color}${alignr}${cpu}%
+${cpubar 4}
+${color1}RAM${color}${alignr}${mem} / ${memmax}
+${membar 4}
+${color1}Swap${color}${alignr}${swap} / ${swapmax}
+${swapbar 4}
+${color1}Disco /${color}${alignr}${fs_used /} / ${fs_size /}
+${fs_bar 4 /}
+${color1}Processos${color}${alignr}${processes} (${running_processes} ativos)
+${color2}REDE ${hr 1}${color}
+${color1}Download${color}${alignr}${downspeed enp4s4}
+${color1}Upload${color}${alignr}${upspeed enp4s4}
+]]

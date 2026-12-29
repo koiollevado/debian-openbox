@@ -1,0 +1,160 @@
+# gerenciado-por-instalacao-openbox
+# tint2 17.x — barra superior de 30 px. A cor (#222222) combina com o conkyrc.
+
+# Fundo 1: painel e dicas
+rounded = 0
+border_width = 0
+background_color = #222222 85
+border_color = #222222 0
+
+# Fundo 2: janela ativa / botão sob o mouse
+rounded = 3
+border_width = 1
+border_sides = B
+background_color = #ffffff 18
+border_color = #d70a53 100
+background_color_hover = #ffffff 25
+border_color_hover = #d70a53 100
+
+# Fundo 3: janela inativa ou minimizada
+rounded = 3
+border_width = 0
+background_color = #ffffff 0
+border_color = #ffffff 0
+background_color_hover = #ffffff 12
+border_color_hover = #ffffff 0
+
+# Fundo 4: janela urgente
+rounded = 3
+border_width = 1
+background_color = #d70a53 45
+border_color = #d70a53 100
+
+# --- Painel: menu | atalhos | janelas | bandeja, bateria, relógio, sair
+panel_items = P:LTSBC:P
+panel_size = 100% 30
+panel_margin = 0 0
+panel_padding = 6 0 6
+panel_background_id = 1
+panel_position = top center horizontal
+panel_layer = bottom
+panel_monitor = all
+panel_dock = 0
+strut_policy = follow_size
+panel_window_name = tint2
+wm_menu = 1
+autohide = 0
+mouse_effects = 1
+mouse_hover_icon_asb = 100 0 10
+mouse_pressed_icon_asb = 100 0 -5
+
+# Separadores (menu | atalhos ... relógio | sair)
+separator = new
+separator_background_id = 0
+separator_color = #ffffff 25
+separator_style = line
+separator_size = 1
+separator_padding = 3 6
+separator = new
+separator_background_id = 0
+separator_color = #ffffff 25
+separator_style = line
+separator_size = 1
+separator_padding = 3 6
+
+# Botão do menu (tecla Menu definida no rc.xml)
+button = new
+button_icon = ~/.config/tint2/menu.png
+button_text = Aplicações
+button_tooltip = Menu de aplicações
+button_lclick_command = xdotool key Menu
+button_rclick_command = xdotool key Menu
+button_font = Sans 10
+button_font_color = #ffffff 100
+button_padding = 4 2 6
+button_background_id = 3
+button_max_icon_size = 20
+
+# Botão de saída
+button = new
+button_icon = ~/.config/tint2/sair.png
+button_tooltip = Sair, reiniciar ou desligar
+button_lclick_command = openbox-sair
+button_padding = 4 2
+button_background_id = 3
+button_max_icon_size = 18
+
+# Atalhos
+launcher_padding = 2 3 4
+launcher_background_id = 0
+launcher_icon_background_id = 0
+launcher_icon_size = 22
+launcher_icon_theme = Adwaita
+launcher_icon_theme_override = 0
+launcher_tooltip = 1
+startup_notifications = 0
+launcher_item_app = /usr/share/applications/pcmanfm.desktop
+launcher_item_app = /usr/share/applications/lxterminal.desktop
+launcher_item_app = ~/.config/tint2/navegador.desktop
+
+# Janelas abertas
+taskbar_mode = multi_desktop
+taskbar_padding = 0 2 2
+taskbar_background_id = 0
+taskbar_active_background_id = 0
+taskbar_name = 0
+taskbar_hide_if_empty = 1
+task_text = 1
+task_icon = 1
+task_centered = 0
+task_maximum_size = 180 28
+task_padding = 6 3 6
+task_font = Sans 9
+task_font_color = #cfcfcf 100
+task_active_font_color = #ffffff 100
+task_iconified_font_color = #9a9a9a 100
+task_urgent_font_color = #ffffff 100
+task_tooltip = 1
+task_background_id = 3
+task_active_background_id = 2
+task_iconified_background_id = 3
+task_urgent_background_id = 4
+urgent_nb_of_blink = 10
+mouse_left = toggle_iconify
+mouse_middle = close
+mouse_right = maximize_restore
+mouse_scroll_up = prev_task
+mouse_scroll_down = next_task
+
+# Bandeja do sistema
+systray_padding = 6 3 6
+systray_background_id = 0
+systray_sort = right2left
+systray_icon_size = 20
+systray_monitor = 1
+
+# Bateria (só aparece em notebooks)
+battery_font_color = #dfdfdf 100
+bat1_font = Sans 8
+bat2_font = Sans 7
+battery_padding = 6 0
+battery_background_id = 0
+battery_low_status = 15
+battery_low_cmd = 
+
+# Relógio
+time1_format = %H:%M
+time1_font = Sans Bold 10
+clock_font_color = #ffffff 100
+clock_padding = 6 0
+clock_background_id = 0
+clock_tooltip = %A, %d de %B de %Y
+clock_lclick_command = gsimplecal
+
+# Dicas
+tooltip_show_timeout = 0.4
+tooltip_hide_timeout = 0.1
+tooltip_padding = 6 4
+tooltip_background_id = 1
+tooltip_font = Sans 9
+tooltip_font_color = #ffffff 100

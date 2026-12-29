@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Navegador
+Exec=x-www-browser
+Icon=web-browser
+Terminal=false
