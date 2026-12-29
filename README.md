@@ -19,4 +19,6 @@ Logo após baixá-los, entre na pasta debian-12 e, dê permissão de execução 
 
 chmod +x install.sh
 
-Daí, basta seguir a ordem dos scripts para instalação e configuração.
+Daí, basta inserir o comando abaixo e aguardar a finalização dos scripts.
+
+sudo bash ./install.sh
